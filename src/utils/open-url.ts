@@ -23,11 +23,11 @@ function runOpenCommand(command: string, args: string[]): string | null {
     }
 
     if (result.status !== 0) {
-        return `Command exited with status ${result.status}`;
+        return `命令退出，状态码 ${result.status}`;
     }
 
     if (result.signal) {
-        return `Command terminated by signal ${result.signal}`;
+        return `命令被信号终止：${result.signal}`;
     }
 
     return null;
@@ -50,12 +50,12 @@ const PLATFORM_OPEN_PLANS: Record<string, OpenCommandPlan[]> = {
         {
             command: 'xdg-open',
             args: url => [url],
-            errorPrefix: 'xdg-open failed: '
+            errorPrefix: 'xdg-open 失败：'
         },
         {
             command: 'gio',
             args: url => ['open', url],
-            errorPrefix: 'gio open failed: '
+            errorPrefix: 'gio open 失败：'
         }
     ]
 };
@@ -68,14 +68,14 @@ export function openExternalUrl(url: string): OpenExternalUrlResult {
     } catch {
         return {
             success: false,
-            error: 'Invalid URL'
+            error: 'URL 无效'
         };
     }
 
     if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
         return {
             success: false,
-            error: 'Only http(s) URLs are supported'
+            error: '仅支持 http(s) URL'
         };
     }
 
@@ -84,7 +84,7 @@ export function openExternalUrl(url: string): OpenExternalUrlResult {
     if (!plans) {
         return {
             success: false,
-            error: `Unsupported platform: ${platform}`
+            error: `不支持的平台：${platform}`
         };
     }
 

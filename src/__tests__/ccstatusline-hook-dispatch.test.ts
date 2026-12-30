@@ -173,6 +173,6 @@ describe.skipIf(process.platform === 'win32')('wrapped hook payload dispatch (is
         const result = runCli([], '{ invalid json');
 
         expect(result.status).not.toBe(0);
-        expect(result.stderr).toContain('Error parsing JSON');
+        expect(result.stderr).toContain('解析 JSON 时出错');
     });
 });

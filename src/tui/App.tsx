@@ -314,7 +314,7 @@ function getGlobalUninstallCommand(packageManager: GlobalPackageManager): string
 
 function buildUninstallConfirmMessage(selection: UninstallSelection): string {
     if (selection.packageManagers.length === 0) {
-        return `This will remove ccstatusline-zh from ${getClaudeSettingsPath()}. Continue?`;
+        return `将从 ${getClaudeSettingsPath()} 中移除 ccstatusline-zh。\n\n继续？`;
     }
 
     const commands = selection.packageManagers
@@ -763,12 +763,12 @@ export const App: React.FC = () => {
             const finalCommand = buildStatusLineCommand(selection.commandMode);
             const hookCommand = `${finalCommand} --hook`;
             const sideEffects = [
-                `Claude settings path: ${getClaudeSettingsPath()}`,
+                `Claude 设置文件：${getClaudeSettingsPath()}`,
                 ...(selection.globalInstallCommand
-                    ? [`Global install command before settings write: ${selection.globalInstallCommand}`]
+                    ? [`写入设置前执行的全局安装命令：${selection.globalInstallCommand}`]
                     : []),
-                `Final statusLine.command: ${finalCommand}`,
-                `Hook command behavior: hook-enabled widgets run ${hookCommand}`
+                `最终的 statusLine.command：${finalCommand}`,
+                `使用 Hook 的组件将运行：${hookCommand}`
             ];
             let message = sideEffects.join('\n');
 

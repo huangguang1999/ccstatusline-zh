@@ -52,13 +52,24 @@ describe('locale helpers', () => {
 
         const options = getLocaleOptions(configuredLocale);
 
-        expect(options.some(option => option.value === configuredLocale && option.description === 'Configured locale')).toBe(true);
+        expect(options.some(option => option.value === configuredLocale && option.description === '已配置的地区')).toBe(true);
     });
 
     it('filters locale options with fuzzy matching', () => {
         const matches = filterLocaleOptions(getLocaleOptions(), 'japan');
 
         expect(matches[0]?.value).toBe('ja-JP');
+    });
+
+    it.each([
+        ['日本', 'ja-JP'],
+        ['繁体', 'zh-TW'],
+        ['german', 'de-DE'],
+        ['mandarin', 'zh-CN']
+    ])('finds a locale by its Chinese name or English keyword: %s', (query, expected) => {
+        stubSystemLocale(DEFAULT_RESET_LOCALE);
+
+        expect(filterLocaleOptions(getLocaleOptions(), query)[0]?.value).toBe(expected);
     });
 
     it('adds a custom locale option for valid typed locales outside the curated list', () => {
@@ -71,8 +82,8 @@ describe('locale helpers', () => {
 
         expect(matches[0]).toMatchObject({
             value: customLocale,
-            displayName: `Use ${customLocale}`,
-            description: 'Custom locale'
+            displayName: `使用 ${customLocale}`,
+            description: '自定义地区'
         });
     });
 
@@ -83,11 +94,11 @@ describe('locale helpers', () => {
         // codes of Ukrainian and Catalan
         const ukMatches = filterLocaleOptions(getLocaleOptions(), 'uk');
         expect(ukMatches[0]?.value).toBe('en-GB');
-        expect(ukMatches[1]).toMatchObject({ value: 'uk', description: 'Custom locale' });
+        expect(ukMatches[1]).toMatchObject({ value: 'uk', description: '自定义地区' });
 
         const caMatches = filterLocaleOptions(getLocaleOptions(), 'ca');
         expect(caMatches[0]?.value).toBe('en-CA');
-        expect(caMatches[1]).toMatchObject({ value: 'ca', description: 'Custom locale' });
+        expect(caMatches[1]).toMatchObject({ value: 'ca', description: '自定义地区' });
     });
 
     // The System and Configured rows take the place of the common row for
@@ -99,8 +110,8 @@ describe('locale helpers', () => {
         stubSystemLocale(locale);
 
         const matches = filterLocaleOptions(getLocaleOptions(), keyword);
-        expect(matches[0]).toMatchObject({ value: locale, displayName: `System (${locale})` });
-        expect(matches[1]).toMatchObject({ value: keyword, description: 'Custom locale' });
+        expect(matches[0]).toMatchObject({ value: locale, displayName: `系统 (${locale})` });
+        expect(matches[1]).toMatchObject({ value: keyword, description: '自定义地区' });
     });
 
     it.each([
@@ -110,14 +121,14 @@ describe('locale helpers', () => {
         stubSystemLocale(DEFAULT_RESET_LOCALE);
 
         const matches = filterLocaleOptions(getLocaleOptions(locale), keyword);
-        expect(matches[0]).toMatchObject({ value: locale, description: 'Configured locale' });
-        expect(matches[1]).toMatchObject({ value: keyword, description: 'Custom locale' });
+        expect(matches[0]).toMatchObject({ value: locale, description: '已配置的地区' });
+        expect(matches[1]).toMatchObject({ value: keyword, description: '自定义地区' });
     });
 
     it('does not add a custom locale option for invalid typed locales', () => {
         const matches = filterLocaleOptions(getLocaleOptions(), 'not-a-locale');
 
-        expect(matches.some(option => option.description === 'Custom locale')).toBe(false);
+        expect(matches.some(option => option.description === '自定义地区')).toBe(false);
     });
 
     it('highlights locale match segments', () => {

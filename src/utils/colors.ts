@@ -17,44 +17,44 @@ export type { ColorEntry };
 function createColorMap(): ColorEntry[] {
     return [
     // Regular colors - for ansi256 mode, use fixed palette colors (16-231) instead of theme colors (0-15)
-        { name: 'black', displayName: 'Black', isBackground: false, ansi16: chalk.black, ansi256: chalk.ansi256(16), truecolor: chalk.hex('#000000') },
-        { name: 'red', displayName: 'Red', isBackground: false, ansi16: chalk.red, ansi256: chalk.ansi256(160), truecolor: chalk.hex('#cc0000') },
-        { name: 'green', displayName: 'Green', isBackground: false, ansi16: chalk.green, ansi256: chalk.ansi256(70), truecolor: chalk.hex('#4e9a06') },
-        { name: 'yellow', displayName: 'Yellow', isBackground: false, ansi16: chalk.yellow, ansi256: chalk.ansi256(178), truecolor: chalk.hex('#c4a000') },
-        { name: 'blue', displayName: 'Blue', isBackground: false, ansi16: chalk.blue, ansi256: chalk.ansi256(26), truecolor: chalk.hex('#3465a4') },
-        { name: 'magenta', displayName: 'Magenta', isBackground: false, ansi16: chalk.magenta, ansi256: chalk.ansi256(96), truecolor: chalk.hex('#75507b') },
-        { name: 'cyan', displayName: 'Cyan', isBackground: false, ansi16: chalk.cyan, ansi256: chalk.ansi256(30), truecolor: chalk.hex('#06989a') },
-        { name: 'white', displayName: 'White', isBackground: false, ansi16: chalk.white, ansi256: chalk.ansi256(188), truecolor: chalk.hex('#d3d7cf') },
+        { name: 'black', displayName: '黑色', isBackground: false, ansi16: chalk.black, ansi256: chalk.ansi256(16), truecolor: chalk.hex('#000000') },
+        { name: 'red', displayName: '红色', isBackground: false, ansi16: chalk.red, ansi256: chalk.ansi256(160), truecolor: chalk.hex('#cc0000') },
+        { name: 'green', displayName: '绿色', isBackground: false, ansi16: chalk.green, ansi256: chalk.ansi256(70), truecolor: chalk.hex('#4e9a06') },
+        { name: 'yellow', displayName: '黄色', isBackground: false, ansi16: chalk.yellow, ansi256: chalk.ansi256(178), truecolor: chalk.hex('#c4a000') },
+        { name: 'blue', displayName: '蓝色', isBackground: false, ansi16: chalk.blue, ansi256: chalk.ansi256(26), truecolor: chalk.hex('#3465a4') },
+        { name: 'magenta', displayName: '品红色', isBackground: false, ansi16: chalk.magenta, ansi256: chalk.ansi256(96), truecolor: chalk.hex('#75507b') },
+        { name: 'cyan', displayName: '青色', isBackground: false, ansi16: chalk.cyan, ansi256: chalk.ansi256(30), truecolor: chalk.hex('#06989a') },
+        { name: 'white', displayName: '白色', isBackground: false, ansi16: chalk.white, ansi256: chalk.ansi256(188), truecolor: chalk.hex('#d3d7cf') },
 
         // Bright colors - use brighter fixed palette colors
-        { name: 'brightBlack', displayName: 'Bright Black', isBackground: false, ansi16: chalk.blackBright, ansi256: chalk.ansi256(59), truecolor: chalk.hex('#555753') },
-        { name: 'brightRed', displayName: 'Bright Red', isBackground: false, ansi16: chalk.redBright, ansi256: chalk.ansi256(203), truecolor: chalk.hex('#ef2929') },
-        { name: 'brightGreen', displayName: 'Bright Green', isBackground: false, ansi16: chalk.greenBright, ansi256: chalk.ansi256(155), truecolor: chalk.hex('#8ae234') },
-        { name: 'brightYellow', displayName: 'Bright Yellow', isBackground: false, ansi16: chalk.yellowBright, ansi256: chalk.ansi256(227), truecolor: chalk.hex('#fce94f') },
-        { name: 'brightBlue', displayName: 'Bright Blue', isBackground: false, ansi16: chalk.blueBright, ansi256: chalk.ansi256(111), truecolor: chalk.hex('#729fcf') },
-        { name: 'brightMagenta', displayName: 'Bright Magenta', isBackground: false, ansi16: chalk.magentaBright, ansi256: chalk.ansi256(140), truecolor: chalk.hex('#ad7fa8') },
-        { name: 'brightCyan', displayName: 'Bright Cyan', isBackground: false, ansi16: chalk.cyanBright, ansi256: chalk.ansi256(80), truecolor: chalk.hex('#34e2e2') },
-        { name: 'brightWhite', displayName: 'Bright White', isBackground: false, ansi16: chalk.whiteBright, ansi256: chalk.ansi256(231), truecolor: chalk.hex('#eeeeec') },
+        { name: 'brightBlack', displayName: '亮黑色', isBackground: false, ansi16: chalk.blackBright, ansi256: chalk.ansi256(59), truecolor: chalk.hex('#555753') },
+        { name: 'brightRed', displayName: '亮红色', isBackground: false, ansi16: chalk.redBright, ansi256: chalk.ansi256(203), truecolor: chalk.hex('#ef2929') },
+        { name: 'brightGreen', displayName: '亮绿色', isBackground: false, ansi16: chalk.greenBright, ansi256: chalk.ansi256(155), truecolor: chalk.hex('#8ae234') },
+        { name: 'brightYellow', displayName: '亮黄色', isBackground: false, ansi16: chalk.yellowBright, ansi256: chalk.ansi256(227), truecolor: chalk.hex('#fce94f') },
+        { name: 'brightBlue', displayName: '亮蓝色', isBackground: false, ansi16: chalk.blueBright, ansi256: chalk.ansi256(111), truecolor: chalk.hex('#729fcf') },
+        { name: 'brightMagenta', displayName: '亮品红色', isBackground: false, ansi16: chalk.magentaBright, ansi256: chalk.ansi256(140), truecolor: chalk.hex('#ad7fa8') },
+        { name: 'brightCyan', displayName: '亮青色', isBackground: false, ansi16: chalk.cyanBright, ansi256: chalk.ansi256(80), truecolor: chalk.hex('#34e2e2') },
+        { name: 'brightWhite', displayName: '亮白色', isBackground: false, ansi16: chalk.whiteBright, ansi256: chalk.ansi256(231), truecolor: chalk.hex('#eeeeec') },
 
         // Background colors - match foreground indices for consistency
-        { name: 'bgBlack', displayName: 'Black', isBackground: true, ansi16: chalk.bgBlack, ansi256: chalk.bgAnsi256(16), truecolor: chalk.bgHex('#000000') },
-        { name: 'bgRed', displayName: 'Red', isBackground: true, ansi16: chalk.bgRed, ansi256: chalk.bgAnsi256(160), truecolor: chalk.bgHex('#cc0000') },
-        { name: 'bgGreen', displayName: 'Green', isBackground: true, ansi16: chalk.bgGreen, ansi256: chalk.bgAnsi256(70), truecolor: chalk.bgHex('#4e9a06') },
-        { name: 'bgYellow', displayName: 'Yellow', isBackground: true, ansi16: chalk.bgYellow, ansi256: chalk.bgAnsi256(178), truecolor: chalk.bgHex('#c4a000') },
-        { name: 'bgBlue', displayName: 'Blue', isBackground: true, ansi16: chalk.bgBlue, ansi256: chalk.bgAnsi256(26), truecolor: chalk.bgHex('#3465a4') },
-        { name: 'bgMagenta', displayName: 'Magenta', isBackground: true, ansi16: chalk.bgMagenta, ansi256: chalk.bgAnsi256(96), truecolor: chalk.bgHex('#75507b') },
-        { name: 'bgCyan', displayName: 'Cyan', isBackground: true, ansi16: chalk.bgCyan, ansi256: chalk.bgAnsi256(30), truecolor: chalk.bgHex('#06989a') },
-        { name: 'bgWhite', displayName: 'White', isBackground: true, ansi16: chalk.bgWhite, ansi256: chalk.bgAnsi256(188), truecolor: chalk.bgHex('#d3d7cf') },
+        { name: 'bgBlack', displayName: '黑色', isBackground: true, ansi16: chalk.bgBlack, ansi256: chalk.bgAnsi256(16), truecolor: chalk.bgHex('#000000') },
+        { name: 'bgRed', displayName: '红色', isBackground: true, ansi16: chalk.bgRed, ansi256: chalk.bgAnsi256(160), truecolor: chalk.bgHex('#cc0000') },
+        { name: 'bgGreen', displayName: '绿色', isBackground: true, ansi16: chalk.bgGreen, ansi256: chalk.bgAnsi256(70), truecolor: chalk.bgHex('#4e9a06') },
+        { name: 'bgYellow', displayName: '黄色', isBackground: true, ansi16: chalk.bgYellow, ansi256: chalk.bgAnsi256(178), truecolor: chalk.bgHex('#c4a000') },
+        { name: 'bgBlue', displayName: '蓝色', isBackground: true, ansi16: chalk.bgBlue, ansi256: chalk.bgAnsi256(26), truecolor: chalk.bgHex('#3465a4') },
+        { name: 'bgMagenta', displayName: '品红色', isBackground: true, ansi16: chalk.bgMagenta, ansi256: chalk.bgAnsi256(96), truecolor: chalk.bgHex('#75507b') },
+        { name: 'bgCyan', displayName: '青色', isBackground: true, ansi16: chalk.bgCyan, ansi256: chalk.bgAnsi256(30), truecolor: chalk.bgHex('#06989a') },
+        { name: 'bgWhite', displayName: '白色', isBackground: true, ansi16: chalk.bgWhite, ansi256: chalk.bgAnsi256(188), truecolor: chalk.bgHex('#d3d7cf') },
 
         // Bright background colors - match bright foreground indices
-        { name: 'bgBrightBlack', displayName: 'Bright Black', isBackground: true, ansi16: chalk.bgBlackBright, ansi256: chalk.bgAnsi256(59), truecolor: chalk.bgHex('#555753') },
-        { name: 'bgBrightRed', displayName: 'Bright Red', isBackground: true, ansi16: chalk.bgRedBright, ansi256: chalk.bgAnsi256(203), truecolor: chalk.bgHex('#ef2929') },
-        { name: 'bgBrightGreen', displayName: 'Bright Green', isBackground: true, ansi16: chalk.bgGreenBright, ansi256: chalk.bgAnsi256(155), truecolor: chalk.bgHex('#8ae234') },
-        { name: 'bgBrightYellow', displayName: 'Bright Yellow', isBackground: true, ansi16: chalk.bgYellowBright, ansi256: chalk.bgAnsi256(227), truecolor: chalk.bgHex('#fce94f') },
-        { name: 'bgBrightBlue', displayName: 'Bright Blue', isBackground: true, ansi16: chalk.bgBlueBright, ansi256: chalk.bgAnsi256(111), truecolor: chalk.bgHex('#729fcf') },
-        { name: 'bgBrightMagenta', displayName: 'Bright Magenta', isBackground: true, ansi16: chalk.bgMagentaBright, ansi256: chalk.bgAnsi256(140), truecolor: chalk.bgHex('#ad7fa8') },
-        { name: 'bgBrightCyan', displayName: 'Bright Cyan', isBackground: true, ansi16: chalk.bgCyanBright, ansi256: chalk.bgAnsi256(80), truecolor: chalk.bgHex('#34e2e2') },
-        { name: 'bgBrightWhite', displayName: 'Bright White', isBackground: true, ansi16: chalk.bgWhiteBright, ansi256: chalk.bgAnsi256(231), truecolor: chalk.bgHex('#eeeeec') }
+        { name: 'bgBrightBlack', displayName: '亮黑色', isBackground: true, ansi16: chalk.bgBlackBright, ansi256: chalk.bgAnsi256(59), truecolor: chalk.bgHex('#555753') },
+        { name: 'bgBrightRed', displayName: '亮红色', isBackground: true, ansi16: chalk.bgRedBright, ansi256: chalk.bgAnsi256(203), truecolor: chalk.bgHex('#ef2929') },
+        { name: 'bgBrightGreen', displayName: '亮绿色', isBackground: true, ansi16: chalk.bgGreenBright, ansi256: chalk.bgAnsi256(155), truecolor: chalk.bgHex('#8ae234') },
+        { name: 'bgBrightYellow', displayName: '亮黄色', isBackground: true, ansi16: chalk.bgYellowBright, ansi256: chalk.bgAnsi256(227), truecolor: chalk.bgHex('#fce94f') },
+        { name: 'bgBrightBlue', displayName: '亮蓝色', isBackground: true, ansi16: chalk.bgBlueBright, ansi256: chalk.bgAnsi256(111), truecolor: chalk.bgHex('#729fcf') },
+        { name: 'bgBrightMagenta', displayName: '亮品红色', isBackground: true, ansi16: chalk.bgMagentaBright, ansi256: chalk.bgAnsi256(140), truecolor: chalk.bgHex('#ad7fa8') },
+        { name: 'bgBrightCyan', displayName: '亮青色', isBackground: true, ansi16: chalk.bgCyanBright, ansi256: chalk.bgAnsi256(80), truecolor: chalk.bgHex('#34e2e2') },
+        { name: 'bgBrightWhite', displayName: '亮白色', isBackground: true, ansi16: chalk.bgWhiteBright, ansi256: chalk.bgAnsi256(231), truecolor: chalk.bgHex('#eeeeec') }
     ];
 }
 
@@ -349,7 +349,7 @@ export function getAvailableColors(): string[] {
 export function getAvailableColorsForUI(): { name: string; value: string }[] {
     // Add default option, then filter for non-background colors
     return [
-        { name: 'Default', value: '' },
+        { name: '默认', value: '' },
         ...COLOR_MAP
             .filter(c => !c.isBackground)
             .map(c => ({ name: c.displayName, value: c.name }))
@@ -359,7 +359,7 @@ export function getAvailableColorsForUI(): { name: string; value: string }[] {
 export function getAvailableBackgroundColorsForUI(): { name: string; value: string }[] {
     // Add default/none option, then filter for background colors
     return [
-        { name: 'Default', value: '' },
+        { name: '默认', value: '' },
         ...COLOR_MAP
             .filter(c => c.isBackground)
             .map(c => ({ name: c.displayName, value: c.name }))
@@ -390,13 +390,13 @@ export interface PowerlineTheme {
 
 export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     'custom': {
-        name: 'Custom',
-        description: 'Uses individual widget background colors'
+        name: '自定义',
+        description: '使用各组件单独设置的背景色'
         // No color definitions - handled specially
     },
     'nord': {
         name: 'Nord',
-        description: 'Arctic, north-bluish color palette',
+        description: '北极风格的冷蓝色调',
         1: {
             fg: ['black', 'brightWhite', 'brightWhite', 'black', 'black'],
             bg: ['bgBrightCyan', 'bgBrightBlack', 'bgBlue', 'bgBrightYellow', 'bgBrightGreen']
@@ -412,7 +412,7 @@ export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     },
     'nord-aurora': {
         name: 'Nord Aurora',
-        description: 'Nord theme with aurora colors',
+        description: '带极光色彩的 Nord 主题',
         1: {
             fg: ['brightWhite', 'black', 'black', 'black', 'black'],
             bg: ['bgRed', 'bgBrightYellow', 'bgBrightBlue', 'bgGreen', 'bgBrightMagenta']
@@ -428,7 +428,7 @@ export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     },
     'monokai': {
         name: 'Monokai',
-        description: 'Dark background with vibrant colors',
+        description: '深色背景搭配鲜艳色彩',
         1: {
             fg: ['black', 'brightWhite', 'black', 'white', 'black'],
             bg: ['bgBrightGreen', 'bgBrightBlack', 'bgBrightYellow', 'bgMagenta', 'bgBrightCyan']
@@ -444,7 +444,7 @@ export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     },
     'solarized': {
         name: 'Solarized',
-        description: 'Precision colors for readability',
+        description: '为可读性精确调配的颜色',
         1: {
             fg: ['brightWhite', 'black', 'brightWhite', 'black', 'black'],
             bg: ['bgBlue', 'bgBrightYellow', 'bgBrightBlack', 'bgCyan', 'bgBrightWhite']
@@ -460,7 +460,7 @@ export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     },
     'minimal': {
         name: 'Minimal',
-        description: 'Clean monochrome theme',
+        description: '简洁的单色主题',
         1: {
             fg: ['brightWhite', 'black', 'white', 'black', 'black'],
             bg: ['bgBrightBlack', 'bgBrightWhite', 'bgBlack', 'bgWhite', 'bgBrightWhite']
@@ -476,7 +476,7 @@ export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     },
     'dracula': {
         name: 'Dracula',
-        description: 'Dark theme with purple accents',
+        description: '带紫色点缀的深色主题',
         1: {
             fg: ['brightWhite', 'black', 'brightWhite', 'black', 'white'],
             bg: ['bgMagenta', 'bgBrightWhite', 'bgRed', 'bgBrightCyan', 'bgBrightBlack']
@@ -492,7 +492,7 @@ export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     },
     'catppuccin': {
         name: 'Catppuccin',
-        description: 'Soothing pastel theme',
+        description: '柔和的粉彩主题',
         1: {
             fg: ['black', 'brightWhite', 'black', 'brightWhite', 'black'],
             bg: ['bgBrightMagenta', 'bgBrightBlack', 'bgBrightGreen', 'bgBlue', 'bgBrightYellow']
@@ -508,7 +508,7 @@ export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     },
     'gruvbox': {
         name: 'Gruvbox',
-        description: 'Retro groove color scheme',
+        description: '复古风格配色',
         1: {
             fg: ['brightWhite', 'black', 'black', 'brightWhite', 'black'],
             bg: ['bgRed', 'bgBrightYellow', 'bgBrightWhite', 'bgBlue', 'bgBrightGreen']
@@ -524,7 +524,7 @@ export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     },
     'onedark': {
         name: 'One Dark',
-        description: 'Atom-inspired dark theme',
+        description: '源自 Atom 编辑器的深色主题',
         1: {
             fg: ['black', 'brightWhite', 'black', 'brightWhite', 'black'],
             bg: ['bgBrightBlue', 'bgBrightBlack', 'bgBrightGreen', 'bgRed', 'bgBrightYellow']
@@ -540,7 +540,7 @@ export const POWERLINE_THEMES: Record<string, PowerlineTheme> = {
     },
     'tokyonight': {
         name: 'Tokyo Night',
-        description: 'Clean, dark theme inspired by Tokyo nightlife',
+        description: '灵感来自东京夜景的简洁深色主题',
         1: {
             fg: ['brightWhite', 'black', 'brightWhite', 'black', 'black'],
             bg: ['bgBlue', 'bgBrightWhite', 'bgMagenta', 'bgBrightYellow', 'bgBrightCyan']

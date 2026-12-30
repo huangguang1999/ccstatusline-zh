@@ -296,7 +296,7 @@ function parseConfigArg(): string | undefined {
         return undefined;
     const configPath = process.argv[idx + 1];
     if (!configPath || configPath.startsWith('--')) {
-        console.error('--config requires a file path argument');
+        console.error('--config 需要指定文件路径');
         process.exit(1);
     }
     process.argv.splice(idx, 2);
@@ -371,17 +371,17 @@ async function main() {
                 const rawData = parsed as Record<string, unknown>;
                 const result = StatusJSONSchema.safeParse(rawData);
                 if (!result.success) {
-                    console.error('Invalid status JSON format:', result.error.message);
+                    console.error('状态 JSON 格式无效：', result.error.message);
                     process.exit(1);
                 }
 
                 await renderMultipleLines(result.data, rawData);
             } catch (error) {
-                console.error('Error parsing JSON:', error);
+                console.error('解析 JSON 时出错：', error);
                 process.exit(1);
             }
         } else {
-            console.error('No input received');
+            console.error('未收到输入');
             process.exit(1);
         }
     } else {

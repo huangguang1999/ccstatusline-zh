@@ -492,12 +492,12 @@ export const GlobalOverridesMenu: React.FC<GlobalOverridesMenuProps> = ({ settin
                         {(() => {
                             const fgColor = settings.overrideForegroundColor ?? 'none';
                             if (fgColor === 'none') {
-                                return <Text color='gray'>(none)</Text>;
+                                return <Text color='gray'>（无）</Text>;
                             } else if (fgColor.startsWith('gradient:')) {
                                 const body = fgColor.substring(9);
                                 const displayName = GRADIENT_PRESET_NAMES.includes(body.toLowerCase())
-                                    ? `Gradient: ${body.toLowerCase()}`
-                                    : `Gradient: ${body}`;
+                                    ? `渐变: ${body.toLowerCase()}`
+                                    : `渐变: ${body}`;
                                 const level = getColorLevelString(settings.colorLevel);
                                 return <Text>{applyColors(displayName, fgColor, undefined, false, level)}</Text>;
                             } else {
@@ -519,7 +519,7 @@ export const GlobalOverridesMenu: React.FC<GlobalOverridesMenuProps> = ({ settin
                                 {(() => {
                                     const bgColor = settings.overrideBackgroundColor ?? 'none';
                                     if (bgColor === 'none') {
-                                        return <Text color='gray'>(none)</Text>;
+                                        return <Text color='gray'>（无）</Text>;
                                     } else {
                                         const displayName = getColorDisplayName(bgColor);
                                         const bgChalk = getChalkColor(bgColor, 'ansi16', true);

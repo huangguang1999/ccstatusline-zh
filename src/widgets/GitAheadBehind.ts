@@ -60,7 +60,7 @@ export class GitAheadBehindWidget implements Widget {
 
         const result = getGitAheadBehind(context);
         if (!result) {
-            return isHidden(item, NO_UPSTREAM_HIDEABLE_STATE.key) ? null : '(no upstream)';
+            return isHidden(item, NO_UPSTREAM_HIDEABLE_STATE.key) ? null : '(无上游)';
         }
 
         if (result.ahead === 0 && result.behind === 0) {

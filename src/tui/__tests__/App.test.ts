@@ -405,36 +405,36 @@ describe('Invalid-config TUI guards', () => {
     });
 
     it('builds a banner that names the reason and warns about overwriting', () => {
-        const warning = buildConfigLoadWarning('settings.json is not valid JSON');
-        expect(warning).toContain('settings.json is not valid JSON');
+        const warning = buildConfigLoadWarning('settings.json 不是有效的 JSON');
+        expect(warning).toContain('settings.json 不是有效的 JSON');
         expect(warning).toContain('覆盖原文件');
     });
 
     it('builds a save-guard confirm dialog that returns to main on cancel', () => {
-        const guard = buildInvalidConfigSaveConfirm('settings.json could not be read', vi.fn());
+        const guard = buildInvalidConfigSaveConfirm('无法读取 settings.json', vi.fn());
         expect(guard).not.toBeNull();
         expect(guard?.cancelScreen).toBe('main');
         expect(guard?.message).toContain('原文件仍保留');
-        expect(guard?.message).toContain('could not be read');
+        expect(guard?.message).toContain('无法读取');
     });
 
     it('builds a save-guard confirm dialog that returns to the given screen on cancel', () => {
-        expect(buildInvalidConfigSaveConfirm('settings.json could not be read', vi.fn(), 'items')?.cancelScreen)
+        expect(buildInvalidConfigSaveConfirm('无法读取 settings.json', vi.fn(), 'items')?.cancelScreen)
             .toBe('items');
     });
 
     it('invokes the provided onConfirm when the guard action runs', async () => {
         const onConfirm = vi.fn();
-        const guard = buildInvalidConfigSaveConfirm('settings.json is not valid JSON', onConfirm);
+        const guard = buildInvalidConfigSaveConfirm('settings.json 不是有效的 JSON', onConfirm);
         await guard?.action();
         expect(onConfirm).toHaveBeenCalledOnce();
     });
 
     it('reflects the specific load-error reason in the save-guard message', () => {
-        expect(buildInvalidConfigSaveConfirm('settings.json is not valid JSON', vi.fn())?.message)
-            .toContain('settings.json is not valid JSON');
-        expect(buildInvalidConfigSaveConfirm('settings.json is not in a valid format', vi.fn())?.message)
-            .toContain('not in a valid format');
+        expect(buildInvalidConfigSaveConfirm('settings.json 不是有效的 JSON', vi.fn())?.message)
+            .toContain('settings.json 不是有效的 JSON');
+        expect(buildInvalidConfigSaveConfirm('settings.json 格式无效', vi.fn())?.message)
+            .toContain('格式无效');
     });
 });
 
@@ -739,7 +739,7 @@ describe('App save guard for an invalid settings.json', () => {
 
         try {
             await waitFor(() => {
-                expect(rendered.getFrame()).toContain('not in a valid format');
+                expect(rendered.getFrame()).toContain('格式无效');
             });
             await pressKey(rendered, KEYS.enter, '选择要编辑组件的行');
             await pressKey(rendered, KEYS.enter, '编辑行 1');

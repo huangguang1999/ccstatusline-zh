@@ -410,7 +410,7 @@ export const ColorMenu: React.FC<ColorMenuProps> = ({ widgets, lineIndex, settin
     let colorDisplay;
     if (editingBackground) {
         if (!currentColor || currentColor === '') {
-            colorDisplay = chalk.gray('(no background)');
+            colorDisplay = chalk.gray('（无背景色）');
         } else {
             // Determine display name based on format
             let displayName;
@@ -440,9 +440,9 @@ export const ColorMenu: React.FC<ColorMenuProps> = ({ widgets, lineIndex, settin
             } else if (currentColor.startsWith('gradient:')) {
                 const body = currentColor.substring(9);
                 if (GRADIENT_PRESET_NAMES.includes(body.toLowerCase())) {
-                    displayName = `Gradient: ${body.toLowerCase()}`;
+                    displayName = `渐变: ${body.toLowerCase()}`;
                 } else {
-                    displayName = `Gradient: ${body}`;
+                    displayName = `渐变: ${body}`;
                 }
             } else {
                 const colorOption = colorOptions.find(c => c.value === currentColor);
@@ -574,11 +574,11 @@ export const ColorMenu: React.FC<ColorMenuProps> = ({ widgets, lineIndex, settin
     const hasGlobalFgOverride = !!settings.overrideForegroundColor;
     const hasGlobalBgOverride = !!settings.overrideBackgroundColor && !powerlineEnabled;
     const globalOverrideMessage = hasGlobalFgOverride && hasGlobalBgOverride
-        ? '⚠ Global override for FG and BG active'
+        ? '⚠ 前景色和背景色全局覆盖已激活'
         : hasGlobalFgOverride
             ? '⚠ 前景色全局覆盖已激活'
             : hasGlobalBgOverride
-                ? '⚠ Global override for BG active'
+                ? '⚠ 背景色全局覆盖已激活'
                 : null;
 
     return (
@@ -622,7 +622,7 @@ export const ColorMenu: React.FC<ColorMenuProps> = ({ widgets, lineIndex, settin
                     {!settings.powerline.enabled && !settings.defaultSeparator && (
                         <Text dimColor>
                             (s)显示分隔符：
-                            {showSeparators ? chalk.green('ON') : chalk.gray('OFF')}
+                            {showSeparators ? chalk.green('启用') : chalk.gray('关闭')}
                         </Text>
                     )}
                     {selectedWidget ? (

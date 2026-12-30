@@ -113,7 +113,7 @@ const WIDGETS: WidgetCase[] = [
     {
         type: 'git-sha', widget: new GitShaWidget(), name: 'Git SHA', color: 'brightBlack', raw: false, glyphs: false,
         preview: ['a1b2c3d'],
-        shows: { dirty: ['abc1234'], clean: ['def5678'], staged: ['1111111'], unstaged: ['2222222'], untracked: ['3333333'], conflict: ['4444444'], empty: ['(no commit)'] }
+        shows: { dirty: ['abc1234'], clean: ['def5678'], staged: ['1111111'], unstaged: ['2222222'], untracked: ['3333333'], conflict: ['4444444'], empty: ['(无提交)'] }
     }
 ];
 
@@ -235,8 +235,8 @@ describe('Git Status glyphs', () => {
 describe('Git SHA before the first commit', () => {
     const widget = new GitShaWidget();
 
-    it('shows (no commit), or nothing when no-git is hidden', () => {
-        expect(render(widget, 'git-sha', live('empty'))).toBe('(no commit)');
+    it('shows (无提交), or nothing when no-git is hidden', () => {
+        expect(render(widget, 'git-sha', live('empty'))).toBe('(无提交)');
         expect(render(widget, 'git-sha', live('empty'), { metadata: { hide: 'no-git' } })).toBeNull();
     });
 });

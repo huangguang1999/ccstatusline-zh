@@ -22,32 +22,32 @@ interface CommonLocale {
 }
 
 const COMMON_LOCALES: CommonLocale[] = [
-    { value: 'en-US', description: 'English (United States)', searchText: 'english united states usa us america' },
-    { value: 'en-CA', description: 'English (Canada)', searchText: 'english canada canadian ca' },
-    { value: 'en-GB', description: 'English (United Kingdom)', searchText: 'english united kingdom great britain uk gb' },
-    { value: 'fr-FR', description: 'French (France)', searchText: 'french france francais' },
-    { value: 'fr-CA', description: 'French (Canada)', searchText: 'french canada canadian quebec francais' },
-    { value: 'de-DE', description: 'German (Germany)', searchText: 'german germany deutsch deutschland' },
-    { value: 'es-ES', description: 'Spanish (Spain)', searchText: 'spanish spain espanol espana' },
-    { value: 'es-MX', description: 'Spanish (Mexico)', searchText: 'spanish mexico mexican espanol' },
-    { value: 'ja-JP', description: 'Japanese (Japan)', searchText: 'japanese japan nihongo' },
-    { value: 'ko-KR', description: 'Korean (South Korea)', searchText: 'korean korea hangul' },
-    { value: 'zh-CN', description: 'Chinese (China, Simplified)', searchText: 'chinese china simplified mandarin' },
-    { value: 'zh-TW', description: 'Chinese (Taiwan, Traditional)', searchText: 'chinese taiwan traditional mandarin' },
-    { value: 'pt-BR', description: 'Portuguese (Brazil)', searchText: 'portuguese brazil brasil portugues' },
-    { value: 'it-IT', description: 'Italian (Italy)', searchText: 'italian italy italiano' },
-    { value: 'nl-NL', description: 'Dutch (Netherlands)', searchText: 'dutch netherlands nederland nederlands' },
-    { value: 'sv-SE', description: 'Swedish (Sweden)', searchText: 'swedish sweden svenska' },
-    { value: 'pl-PL', description: 'Polish (Poland)', searchText: 'polish poland polski' },
-    { value: 'ru-RU', description: 'Russian (Russia)', searchText: 'russian russia russkiy' },
-    { value: 'hi-IN', description: 'Hindi (India)', searchText: 'hindi india devanagari' },
-    { value: 'ar-SA', description: 'Arabic (Saudi Arabia)', searchText: 'arabic saudi arabia' }
+    { value: 'en-US', description: '英语（美国）', searchText: 'english united states usa us america' },
+    { value: 'en-CA', description: '英语（加拿大）', searchText: 'english canada canadian ca' },
+    { value: 'en-GB', description: '英语（英国）', searchText: 'english united kingdom great britain uk gb' },
+    { value: 'fr-FR', description: '法语（法国）', searchText: 'french france francais' },
+    { value: 'fr-CA', description: '法语（加拿大）', searchText: 'french canada canadian quebec francais' },
+    { value: 'de-DE', description: '德语（德国）', searchText: 'german germany deutsch deutschland' },
+    { value: 'es-ES', description: '西班牙语（西班牙）', searchText: 'spanish spain espanol espana' },
+    { value: 'es-MX', description: '西班牙语（墨西哥）', searchText: 'spanish mexico mexican espanol' },
+    { value: 'ja-JP', description: '日语（日本）', searchText: 'japanese japan nihongo' },
+    { value: 'ko-KR', description: '韩语（韩国）', searchText: 'korean korea hangul' },
+    { value: 'zh-CN', description: '中文（简体，中国）', searchText: 'chinese china simplified mandarin' },
+    { value: 'zh-TW', description: '中文（繁体，台湾）', searchText: 'chinese taiwan traditional mandarin' },
+    { value: 'pt-BR', description: '葡萄牙语（巴西）', searchText: 'portuguese brazil brasil portugues' },
+    { value: 'it-IT', description: '意大利语（意大利）', searchText: 'italian italy italiano' },
+    { value: 'nl-NL', description: '荷兰语（荷兰）', searchText: 'dutch netherlands nederland nederlands' },
+    { value: 'sv-SE', description: '瑞典语（瑞典）', searchText: 'swedish sweden svenska' },
+    { value: 'pl-PL', description: '波兰语（波兰）', searchText: 'polish poland polski' },
+    { value: 'ru-RU', description: '俄语（俄罗斯）', searchText: 'russian russia russkiy' },
+    { value: 'hi-IN', description: '印地语（印度）', searchText: 'hindi india devanagari' },
+    { value: 'ar-SA', description: '阿拉伯语（沙特阿拉伯）', searchText: 'arabic saudi arabia' }
 ];
 
 const DEFAULT_LOCALE_OPTION: LocaleOption = {
     value: DEFAULT_RESET_LOCALE,
     displayName: DEFAULT_RESET_LOCALE,
-    description: 'Default reset timestamp locale',
+    description: '重置时间的默认地区',
     searchText: 'default english united states usa us america reset timestamp',
     sortText: `0000 ${DEFAULT_RESET_LOCALE}`
 };
@@ -89,8 +89,8 @@ function getCommonLocaleKeywords(locale: string): string {
 function createSystemLocaleOption(systemLocale: string): LocaleOption {
     return {
         value: systemLocale,
-        displayName: `System (${systemLocale})`,
-        description: 'Current system locale',
+        displayName: `系统 (${systemLocale})`,
+        description: '当前系统的地区',
         searchText: `system current local machine runtime ${systemLocale} ${getCommonLocaleKeywords(systemLocale)}`.trimEnd(),
         sortText: `0001 ${systemLocale}`
     };
@@ -110,7 +110,7 @@ function createConfiguredLocaleOption(locale: string): LocaleOption {
     return {
         value: locale,
         displayName: locale,
-        description: 'Configured locale',
+        description: '已配置的地区',
         searchText: `configured current ${locale} ${getCommonLocaleKeywords(locale)}`.trimEnd(),
         sortText: `0002 ${locale}`
     };
@@ -119,8 +119,8 @@ function createConfiguredLocaleOption(locale: string): LocaleOption {
 function createCustomLocaleOption(locale: string): LocaleOption {
     return {
         value: locale,
-        displayName: `Use ${locale}`,
-        description: 'Custom locale',
+        displayName: `使用 ${locale}`,
+        description: '自定义地区',
         searchText: `custom typed ${locale}`,
         sortText: `0000 ${locale}`
     };

@@ -250,7 +250,7 @@ describe('ColorMenu 256-color grid', () => {
         const menu = renderMenu([orangeModel]);
         try {
             await menu.press('a', '1');
-            expect(menu.latestScreen()).toContain('ANSI 1  Red');
+            expect(menu.latestScreen()).toContain('ANSI 1  红色');
             expect(menu.lastUpdate()?.[0]?.color).toBe('ansi256:1');
         } finally {
             menu.cleanup();

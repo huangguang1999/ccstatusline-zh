@@ -82,7 +82,7 @@ describe('installPowerlineFonts', () => {
 
         expect(result).toEqual({
             success: false,
-            message: 'Git is required to install Powerline fonts. Please install Git and try again.'
+            message: '安装 Powerline 字体需要 Git，请先安装 Git 再重试。'
         });
         expect(cloneDirs).toHaveLength(1);
         expect(fs.existsSync(cloneDirs[0] ?? '')).toBe(false);

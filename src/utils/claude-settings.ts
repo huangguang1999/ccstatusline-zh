@@ -172,7 +172,7 @@ async function backupClaudeSettings(suffix = '.bak'): Promise<string | null> {
             return backupPath;
         }
     } catch (error) {
-        console.error('Failed to backup Claude settings:', error);
+        console.error('备份 Claude 设置失败：', error);
     }
 
     return null;
@@ -194,7 +194,7 @@ export function loadClaudeSettingsSync(options: LoadClaudeSettingsOptions = {}):
         return JSON.parse(content) as ClaudeSettings;
     } catch (error) {
         if (logErrors) {
-            console.error('Failed to load Claude settings:', error);
+            console.error('读取 Claude 设置失败：', error);
         }
         throw error;
     }
@@ -214,7 +214,7 @@ export async function loadClaudeSettings(options: LoadClaudeSettingsOptions = {}
         return JSON.parse(content) as ClaudeSettings;
     } catch (error) {
         if (logErrors) {
-            console.error('Failed to load Claude settings:', error);
+            console.error('读取 Claude 设置失败：', error);
         }
         throw error;
     }

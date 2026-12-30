@@ -83,8 +83,8 @@ describe('openExternalUrl', () => {
         const result = openExternalUrl('https://github.com/huangguang1999/ccstatusline-zh');
 
         expect(result.success).toBe(false);
-        expect(result.error).toContain('xdg-open failed');
-        expect(result.error).toContain('gio open failed');
+        expect(result.error).toContain('xdg-open 失败');
+        expect(result.error).toContain('gio open 失败');
     });
 
     it('rejects non-http URL protocols', () => {
@@ -92,7 +92,7 @@ describe('openExternalUrl', () => {
 
         expect(result).toEqual({
             success: false,
-            error: 'Only http(s) URLs are supported'
+            error: '仅支持 http(s) URL'
         });
         expect(mockSpawnSync.mock.calls.length).toBe(0);
     });
@@ -102,7 +102,7 @@ describe('openExternalUrl', () => {
 
         expect(result).toEqual({
             success: false,
-            error: 'Invalid URL'
+            error: 'URL 无效'
         });
         expect(mockSpawnSync.mock.calls.length).toBe(0);
     });
@@ -130,7 +130,7 @@ describe('openExternalUrl', () => {
 
         expect(result).toEqual({
             success: false,
-            error: 'Command exited with status null'
+            error: '命令退出，状态码 null'
         });
     });
 
@@ -141,7 +141,7 @@ describe('openExternalUrl', () => {
 
         expect(result).toEqual({
             success: false,
-            error: 'Unsupported platform: freebsd'
+            error: '不支持的平台：freebsd'
         });
         expect(mockSpawnSync.mock.calls.length).toBe(0);
     });

@@ -328,7 +328,7 @@ export const migrations: Migration[] = [
 
             // Add update message for v2 migration
             migrated.updatemessage = {
-                message: 'ccstatusline updated to v2.0.0, launch tui to use new settings',
+                message: 'ccstatusline 已更新到 v2.0.0，启动 TUI 即可使用新设置',
                 remaining: 12
             };
 
@@ -348,7 +348,7 @@ export const migrations: Migration[] = [
 
             // Add update message for v3 migration
             migrated.updatemessage = {
-                message: 'ccstatusline updated to v2.0.2, 5hr block timer widget added',
+                message: 'ccstatusline 已更新到 v2.0.2，新增 5 小时时段计时器组件',
                 remaining: 12
             };
 
