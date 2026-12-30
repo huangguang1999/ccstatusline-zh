@@ -127,7 +127,7 @@ export class GitBranchWidget implements Widget {
         }
 
         if (!isInsideGitWorkTree(context)) {
-            return hideNoGit ? null : '⎇ 无 Git';
+            return hideNoGit ? null : `${prefix}无 Git`;
         }
 
         // A detached HEAD (rebase, bisect, tag checkout) has no branch, so
@@ -137,7 +137,7 @@ export class GitBranchWidget implements Widget {
         const branch = this.getGitBranch(context);
         const ref = branch ?? (this.isColocatedJjRepo(context) ? null : getGitShortSha(context));
         if (!ref) {
-            return hideNoGit ? null : '⎇ 无 Git';
+            return hideNoGit ? null : `${prefix}无 Git`;
         }
 
         // A detached HEAD renders as "(sha)" and must not be fish-abbreviated

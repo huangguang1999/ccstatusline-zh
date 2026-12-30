@@ -36,6 +36,7 @@ const mockExecFileSync = execFileSync as unknown as {
 };
 
 function render(options: {
+    character?: string;
     cwd?: string;
     hideNoGit?: boolean;
     isPreview?: boolean;
@@ -57,6 +58,7 @@ function render(options: {
     const item: WidgetItem = {
         id: 'git-branch',
         type: 'git-branch',
+        character: options.character,
         rawValue: options.rawValue,
         maxWidth: options.maxWidth,
         metadata: Object.keys(metadata).length > 0 ? metadata : undefined
@@ -238,6 +240,22 @@ describe('GitBranchWidget', () => {
         mockExecFileSync.mockReturnValue('false\n');
 
         expect(render()).toBe('⎇ 无 Git');
+    });
+
+    it.each([
+        ['B:', 'B: 无 Git'],
+        ['', '无 Git']
+    ])('should keep the custom symbol %j when there is no git', (character, expected) => {
+        mockExecFileSync.mockReturnValue('false\n');
+
+        expect(render({ character })).toBe(expected);
+    });
+
+    it('should keep the custom symbol when git finds no branch or commit', () => {
+        mockExecFileSync.mockReturnValueOnce('true\n');
+        mockExecFileSync.mockReturnValue('');
+
+        expect(render({ character: 'B:' })).toBe('B: 无 Git');
     });
 
     it('should hide no git when configured', () => {
