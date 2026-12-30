@@ -18,7 +18,7 @@ describe('timezone helpers', () => {
 
         expect(options[0]?.value).toBe('UTC');
         expect(options[1]?.value).toBe('local');
-        expect(options[1]?.displayName).toContain('Local');
+        expect(options[1]?.displayName).toContain('本地');
     });
 
     it('lists native IANA timezones when available', () => {
@@ -39,6 +39,10 @@ describe('timezone helpers', () => {
         } else {
             expect(matches).toHaveLength(0);
         }
+    });
+
+    it.each(['本地', 'local'])('finds the local timezone first when searching %s', (query) => {
+        expect(filterTimezoneOptions(getTimezoneOptions(), query)[0]?.value).toBe('local');
     });
 
     it('highlights timezone match segments', () => {

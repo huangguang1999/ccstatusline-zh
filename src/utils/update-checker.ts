@@ -299,7 +299,7 @@ export function fetchLatestNpmVersion(
         const proxyUrl = getRegistryProxyUrl();
         proxy = proxyUrl ? createProxyAgent(proxyUrl) : null;
     } catch {
-        return Promise.reject(new Error('HTTPS_PROXY is not a valid URL'));
+        return Promise.reject(new Error('HTTPS_PROXY 不是有效的 URL'));
     }
 
     return new Promise((resolve, reject) => {
@@ -322,7 +322,7 @@ export function fetchLatestNpmVersion(
                     // The error body may never finish. Close the connection before
                     // fail clears the deadline so it cannot keep the process alive.
                     request.destroy();
-                    fail(new Error(`npm 仓库返回 HTTP ${response.statusCode ?? 'unknown'}`));
+                    fail(new Error(`npm 仓库返回 HTTP ${response.statusCode ?? '未知'}`));
                     return;
                 }
 

@@ -756,9 +756,9 @@ export const ItemsEditor: React.FC<ItemsEditorProps> = ({
                                                 </Text>
                                             )}
                                             {supportsRawValue && widget.rawValue && <Text dimColor> (纯值)</Text>}
-                                            {widget.merge === true && <Text dimColor> (merged→)</Text>}
-                                            {widget.merge === 'no-padding' && <Text dimColor> (merged-no-pad→)</Text>}
-                                            {widget.excludeFromAutoAlign && settings.powerline.enabled && settings.powerline.autoAlign && !isMergedIntoPreviousWidget(widgets, index) && <Text dimColor> (no-align)</Text>}
+                                            {widget.merge === true && <Text dimColor> (合并→)</Text>}
+                                            {widget.merge === 'no-padding' && <Text dimColor> (合并无内边距→)</Text>}
+                                            {widget.excludeFromAutoAlign && settings.powerline.enabled && settings.powerline.autoAlign && !isMergedIntoPreviousWidget(widgets, index) && <Text dimColor> (不参与对齐)</Text>}
                                         </Text>
                                     </Box>
                                 );

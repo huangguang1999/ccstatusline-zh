@@ -111,8 +111,8 @@ export function getWidgetCatalog(settings: Settings): WidgetCatalogEntry[] {
 
         const widget = getWidget(type);
         const displayName = widget?.getDisplayName() ?? type;
-        const description = widget?.getDescription() ?? `Unknown widget: ${type}`;
-        const category = widget?.getCategory() ?? 'Other';
+        const description = widget?.getDescription() ?? `未知组件：${type}`;
+        const category = widget?.getCategory() ?? '其他';
 
         return {
             type,

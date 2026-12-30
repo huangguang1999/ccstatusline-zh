@@ -202,7 +202,7 @@ describe('UsageLocaleEditor', () => {
 
         try {
             await waitForEditor(rendered.stdout);
-            await search(rendered, 'en-au', `Use ${customLocale}`);
+            await search(rendered, 'en-au', `使用 ${customLocale}`);
 
             rendered.stdin.write('\r');
             await waitFor(() => {
@@ -247,7 +247,7 @@ describe('UsageLocaleEditor', () => {
 
         try {
             await waitForEditor(rendered.stdout);
-            await search(rendered, 'uk', 'Use uk');
+            await search(rendered, 'uk', '使用 uk');
 
             rendered.stdin.write('\r');
             await waitFor(() => {

@@ -16,7 +16,7 @@ export interface TimezoneOption {
 const UTC_TIMEZONE: TimezoneOption = {
     value: 'UTC',
     displayName: 'UTC',
-    description: 'Default UTC reset timestamp',
+    description: '重置时间的默认时区（UTC）',
     searchText: 'utc default coordinated universal time z',
     sortText: '0000 UTC'
 };
@@ -62,8 +62,8 @@ function createLocalTimezoneOption(): TimezoneOption {
 
     return {
         value: 'local',
-        displayName: `Local${suffix}`,
-        description: 'Use this system timezone',
+        displayName: `本地${suffix}`,
+        description: '使用本机系统时区',
         searchText,
         sortText: `0001 Local${suffix}`
     };
@@ -73,7 +73,7 @@ function createIanaTimezoneOption(timezone: string, sortIndex: number): Timezone
     return {
         value: timezone,
         displayName: timezone,
-        description: 'IANA timezone',
+        description: 'IANA 时区',
         searchText: timezone.replace(/[/_-]/g, ' '),
         sortText: `${(sortIndex + 2).toString().padStart(4, '0')} ${timezone}`
     };
@@ -100,7 +100,7 @@ export function getTimezoneOptions(currentTimezone?: string): TimezoneOption[] {
         ...options.slice(0, 2),
         {
             ...createIanaTimezoneOption(currentTimezone, 0),
-            description: 'Configured timezone'
+            description: '已配置的时区'
         },
         ...options.slice(2)
     ];

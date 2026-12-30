@@ -184,7 +184,7 @@ export async function installPowerlineFonts(): Promise<{ success: boolean; messa
         } else {
             return {
                 success: false,
-                message: 'Unsupported platform for font installation'
+                message: '当前平台不支持安装字体'
             };
         }
 
@@ -246,10 +246,10 @@ export async function installPowerlineFonts(): Promise<{ success: boolean; messa
 
                     return {
                         success: true,
-                        message: 'Powerline fonts installed successfully! Please restart your terminal and select a Powerline font (e.g., "Source Code Pro for Powerline", "Meslo LG S for Powerline", etc.)'
+                        message: 'Powerline 字体安装成功！请重启终端，并选择一个 Powerline 字体（例如 "Source Code Pro for Powerline"、"Meslo LG S for Powerline"）'
                     };
                 } else {
-                    throw new Error('Install script not found in Powerline fonts repository');
+                    throw new Error('Powerline 字体仓库中找不到安装脚本');
                 }
             } else {
                 // For Windows, we need to copy font files manually
@@ -292,10 +292,10 @@ export async function installPowerlineFonts(): Promise<{ success: boolean; messa
                 if (installedCount > 0) {
                     return {
                         success: true,
-                        message: `Installed ${installedCount} Powerline fonts. Please restart your terminal and select a Powerline font from your terminal settings.`
+                        message: `已安装 ${installedCount} 个 Powerline 字体。请重启终端，并在终端设置中选择一个 Powerline 字体。`
                     };
                 } else {
-                    throw new Error('No fonts were installed');
+                    throw new Error('没有安装任何字体');
                 }
             }
         } finally {
@@ -315,13 +315,13 @@ export async function installPowerlineFonts(): Promise<{ success: boolean; messa
         if (errorMessage.includes('git')) {
             return {
                 success: false,
-                message: 'Git is required to install Powerline fonts. Please install Git and try again.'
+                message: '安装 Powerline 字体需要 Git，请先安装 Git 再重试。'
             };
         }
 
         return {
             success: false,
-            message: `Failed to install Powerline fonts: ${errorMessage}. You can manually install fonts from: https://github.com/powerline/fonts`
+            message: `安装 Powerline 字体失败：${errorMessage}。可以从这里手动安装：https://github.com/powerline/fonts`
         };
     }
 }
@@ -331,8 +331,8 @@ export async function installPowerlineFonts(): Promise<{ success: boolean; messa
  */
 export function getPowerlineStatusMessage(status: PowerlineFontStatus): string {
     if (status.installed) {
-        return `✓ Powerline fonts detected`;
+        return `✓ 已检测到 Powerline 字体`;
     } else {
-        return `✗ Powerline fonts not detected - some symbols may not display correctly`;
+        return `✗ 未检测到 Powerline 字体，部分符号可能无法正常显示`;
     }
 }

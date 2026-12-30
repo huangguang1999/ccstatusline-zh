@@ -127,7 +127,7 @@ describe('config utilities', () => {
         // the command on every repaint.
         expect(settings.customCommandCacheTtlSeconds).toBe(0);
         expect(consoleErrorSpy).toHaveBeenCalledWith(
-            expect.stringContaining('Default settings written to')
+            expect.stringContaining('已将默认设置写入')
         );
     });
 
@@ -412,7 +412,7 @@ describe('config utilities', () => {
 
         // A diagnostic is still emitted.
         expect(consoleErrorSpy).toHaveBeenCalledWith(
-            expect.stringContaining('Failed to parse settings.json')
+            expect.stringContaining('解析 settings.json 失败')
         );
     });
 
@@ -428,7 +428,7 @@ describe('config utilities', () => {
         expect(fs.readFileSync(settingsPath, 'utf-8')).toBe(original);
         expect(fs.existsSync(backupPath)).toBe(false);
         expect(consoleErrorSpy).toHaveBeenCalledWith(
-            expect.stringContaining('Invalid v1 settings format'),
+            expect.stringContaining('v1 设置格式无效'),
             expect.anything()
         );
     });
@@ -447,7 +447,7 @@ describe('config utilities', () => {
         expect(fs.readFileSync(settingsPath, 'utf-8')).toBe(original);
         expect(fs.existsSync(backupPath)).toBe(false);
         expect(consoleErrorSpy).toHaveBeenCalledWith(
-            expect.stringContaining('Failed to parse settings, using defaults'),
+            expect.stringContaining('解析设置失败，使用默认设置'),
             expect.anything()
         );
     });
@@ -473,7 +473,7 @@ describe('config utilities', () => {
         expect(settings.version).toBe(CURRENT_VERSION);
         expect(fs.readFileSync(settingsPath, 'utf-8')).toBe(original);
         expect(fs.existsSync(backupPath)).toBe(false);
-        expect(getConfigLoadError()).toBe('settings.json is not in a valid format');
+        expect(getConfigLoadError()).toBe('settings.json 格式无效');
     });
 
     it('loads a file without a version as the current version when it holds settings added after v1', async () => {
@@ -518,7 +518,7 @@ describe('config utilities', () => {
         expect(settings.powerline.enabled).toBe(false);
         expect(fs.readFileSync(settingsPath, 'utf-8')).toBe(original);
         expect(fs.readdirSync(configDir)).toEqual(['settings.json']);
-        expect(getConfigLoadError()).toBe('settings.json is not in a valid format');
+        expect(getConfigLoadError()).toBe('settings.json 格式无效');
     });
 
     it('migrates a v1 file and keeps the original beside it', async () => {
@@ -759,7 +759,7 @@ describe('config utilities', () => {
         expect(fs.statSync(settingsPath).isDirectory()).toBe(true);
         expect(fs.existsSync(backupPath)).toBe(false);
         expect(consoleErrorSpy).toHaveBeenCalledWith(
-            expect.stringContaining('Error loading settings'),
+            expect.stringContaining('加载设置时出错'),
             expect.anything()
         );
     });

@@ -208,12 +208,12 @@ describe('ColorMenu', () => {
 
         try {
             await waitFor(() => {
-                expect(menu.latestFrame()).toContain('(s)显示分隔符：OFF');
+                expect(menu.latestFrame()).toContain('(s)显示分隔符：关闭');
             });
 
             menu.stdin.write('s');
             await waitFor(() => {
-                expect(menu.latestFrame()).toContain('(s)显示分隔符：ON');
+                expect(menu.latestFrame()).toContain('(s)显示分隔符：启用');
             });
             menu.stdin.write('\x1B[B');
             await waitFor(() => {
@@ -221,7 +221,7 @@ describe('ColorMenu', () => {
             });
             menu.stdin.write('s');
             await waitFor(() => {
-                expect(menu.latestFrame()).toContain('(s)显示分隔符：OFF');
+                expect(menu.latestFrame()).toContain('(s)显示分隔符：关闭');
             });
 
             expect(menu.latestFrame()).toContain('▶  1: 模型');

@@ -220,9 +220,9 @@ async function writeDefaultSettings(paths: SettingsPaths): Promise<Settings> {
     const defaults = inMemoryDefaults();
     try {
         await writeSettingsJson(defaults, paths);
-        console.error(`Default settings written to ${paths.settingsPath}`);
+        console.error(`已将默认设置写入 ${paths.settingsPath}`);
     } catch (error) {
-        console.error('Failed to write default settings:', error);
+        console.error('写入默认设置失败：', error);
     }
 
     return defaults;
@@ -258,8 +258,8 @@ export async function loadSettings(): Promise<Settings> {
         try {
             rawData = JSON.parse(content);
         } catch {
-            console.error('Failed to parse settings.json, using defaults (file left unchanged)');
-            lastLoadError = 'settings.json is not valid JSON';
+            console.error('解析 settings.json 失败，使用默认设置（未修改原文件）');
+            lastLoadError = 'settings.json 不是有效的 JSON';
             return inMemoryDefaults();
         }
 
@@ -272,8 +272,8 @@ export async function loadSettings(): Promise<Settings> {
                 // Parse as v1 to validate before migration
                 const v1Result = SettingsSchema_v1.safeParse(rawData);
                 if (!v1Result.success) {
-                    console.error('Invalid v1 settings format, using defaults (file left unchanged):', v1Result.error);
-                    lastLoadError = 'settings.json is not in a valid format';
+                    console.error('v1 设置格式无效，使用默认设置（未修改原文件）：', v1Result.error);
+                    lastLoadError = 'settings.json 格式无效';
                     return inMemoryDefaults();
                 }
             }
@@ -289,8 +289,8 @@ export async function loadSettings(): Promise<Settings> {
         // Parse with main schema which will apply all defaults (a missing version included)
         const result = SettingsSchema.safeParse(rawData);
         if (!result.success) {
-            console.error('Failed to parse settings, using defaults (file left unchanged):', result.error);
-            lastLoadError = 'settings.json is not in a valid format';
+            console.error('解析设置失败，使用默认设置（未修改原文件）：', result.error);
+            lastLoadError = 'settings.json 格式无效';
             return inMemoryDefaults();
         }
 
@@ -318,8 +318,8 @@ export async function loadSettings(): Promise<Settings> {
             lines: upgradeLegacyWidgetTypes(result.data.lines)
         };
     } catch (error) {
-        console.error('Error loading settings, using defaults:', error);
-        lastLoadError = 'settings.json could not be read';
+        console.error('加载设置时出错，使用默认设置：', error);
+        lastLoadError = '无法读取 settings.json';
         return inMemoryDefaults();
     }
 }

@@ -19,7 +19,7 @@ export class GitShaWidget extends GitStatusWidgetBase {
 
     protected renderInWorkTree(item: WidgetItem, context: RenderContext): string | null {
         const sha = getGitShortSha(context);
-        return sha ?? (isHidden(item, NO_GIT_HIDEABLE_STATE.key) ? null : '(no commit)');
+        return sha ?? (isHidden(item, NO_GIT_HIDEABLE_STATE.key) ? null : '(无提交)');
     }
 
     supportsRawValue(): boolean { return false; }

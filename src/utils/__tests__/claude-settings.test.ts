@@ -933,7 +933,7 @@ describe('backup and error handling behavior', () => {
         try {
             await expect(loadClaudeSettings()).rejects.toThrow();
             expect(consoleErrorSpy).toHaveBeenCalledWith(
-                'Failed to load Claude settings:',
+                '读取 Claude 设置失败：',
                 expect.anything()
             );
         } finally {
@@ -1184,7 +1184,7 @@ describe('backup and error handling behavior', () => {
         const installed = JSON.parse(fs.readFileSync(settingsPath, 'utf-8')) as { effortLevel?: string; statusLine?: { command?: string } };
         expect(installed.statusLine?.command).toBe(buildStatusLineCommand('auto-npx'));
         expect(installed.effortLevel).toBe('high');
-        expect(consoleErrorSpy).toHaveBeenCalledWith('Failed to backup Claude settings:', expect.anything());
+        expect(consoleErrorSpy).toHaveBeenCalledWith('备份 Claude 设置失败：', expect.anything());
     });
 
     it.each([
@@ -1223,7 +1223,7 @@ describe('loadClaudeSettingsSync', () => {
         const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
         expect(() => loadClaudeSettingsSync()).toThrow(SyntaxError);
-        expect(consoleErrorSpy).toHaveBeenCalledWith('Failed to load Claude settings:', expect.anything());
+        expect(consoleErrorSpy).toHaveBeenCalledWith('读取 Claude 设置失败：', expect.anything());
     });
 
     it('should throw without logging when logErrors is false', () => {

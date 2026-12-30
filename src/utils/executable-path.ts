@@ -77,7 +77,7 @@ export function resolveExecutable(name: string, lookup: ExecutableLookup = DEFAU
 
     const resolved = findOnWindowsPath(name, lookup);
     if (!resolved) {
-        throw new Error(`${name} was not found on PATH`);
+        throw new Error(`在 PATH 中找不到 ${name}`);
     }
 
     if (lookup === DEFAULT_LOOKUP) {

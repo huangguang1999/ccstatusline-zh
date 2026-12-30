@@ -129,7 +129,7 @@ describe('UsageTimezoneEditor', () => {
             await waitForEditor(rendered.stdout);
 
             const output = getPlainOutput(rendered.stdout.getOutput());
-            expect(output).toMatch(/IANA timezone\n\n显示 \d+-\d+ \/ 共 \d+/);
+            expect(output).toMatch(/IANA 时区\n\n显示 \d+-\d+ \/ 共 \d+/);
         } finally {
             cleanupEditor(rendered);
         }

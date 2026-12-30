@@ -81,7 +81,7 @@ describe('GitAheadBehindWidget', () => {
     it('renders no upstream and hides via the unified state', () => {
         mockExecFileSync.mockReturnValueOnce('true\n');
         mockExecFileSync.mockReturnValueOnce('');
-        expect(render()).toBe('(no upstream)');
+        expect(render()).toBe('(无上游)');
 
         clearGitCache();
         mockExecFileSync.mockReturnValueOnce('true\n');

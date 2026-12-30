@@ -350,7 +350,7 @@ describe('npm registry request', () => {
         });
 
         await expect(fetchLatestNpmVersion(5000, stalledErrorRequest))
-            .rejects.toThrow(`npm 仓库返回 HTTP ${statusCode ?? 'unknown'}`);
+            .rejects.toThrow(`npm 仓库返回 HTTP ${statusCode ?? '未知'}`);
         expect(destroy).toHaveBeenCalledOnce();
     });
 
@@ -384,7 +384,7 @@ describe('npm registry request', () => {
         process.env.HTTPS_PROXY = 'not a proxy url';
         const requestFn = vi.fn(respondingRequest('{"version":"2.3.0"}'));
 
-        await expect(fetchLatestNpmVersion(5000, requestFn)).rejects.toThrow('HTTPS_PROXY is not a valid URL');
+        await expect(fetchLatestNpmVersion(5000, requestFn)).rejects.toThrow('HTTPS_PROXY 不是有效的 URL');
         expect(requestFn).not.toHaveBeenCalled();
     });
 

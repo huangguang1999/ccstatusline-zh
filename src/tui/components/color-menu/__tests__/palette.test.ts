@@ -92,7 +92,7 @@ describe('palette colors', () => {
     });
 
     it('labels basic colors by name and the rest by hex value', () => {
-        expect(getPaletteLabel(9)).toBe('ANSI 9  Bright Red');
+        expect(getPaletteLabel(9)).toBe('ANSI 9  亮红色');
         expect(getPaletteLabel(208)).toBe('ANSI 208  #FF8700');
     });
 

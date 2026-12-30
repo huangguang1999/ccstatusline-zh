@@ -478,17 +478,17 @@ describe('ItemsEditor', () => {
         {
             name: 'a joined emoji',
             widget: { id: '1', type: 'custom-text', customText: '\u{1F469}‍\u{1F4BB}', merge: true },
-            row: '1. 自定义文本 (\u{1F469}‍\u{1F4BB}) (merged→)'
+            row: '1. 自定义文本 (\u{1F469}‍\u{1F4BB}) (合并→)'
         },
         {
             name: 'a flag',
             widget: { id: '1', type: 'custom-text', customText: '\u{1F1FA}\u{1F1F8}', merge: 'no-padding' as const },
-            row: '1. 自定义文本 (\u{1F1FA}\u{1F1F8}) (merged-no-pad→)'
+            row: '1. 自定义文本 (\u{1F1FA}\u{1F1F8}) (合并无内边距→)'
         },
         {
             name: 'a skin-toned label',
             widget: { id: '1', type: 'model', metadata: { label: '\u{1F44D}\u{1F3FD} ' }, merge: true },
-            row: '1. 模型 (前缀: "\u{1F44D}\u{1F3FD} ") (merged→)'
+            row: '1. 模型 (前缀: "\u{1F44D}\u{1F3FD} ") (合并→)'
         }
     ])('shows a row with $name in full before the tags that follow it', async ({ widget, row }) => {
         const stdin = createMockStdin();
@@ -611,14 +611,14 @@ describe('ItemsEditor', () => {
 
             stdin.write('\u001B[B');
             await waitFor(() => {
-                expect(lastFrame()).toContain('▶  2. Git 分支 (merged→)');
+                expect(lastFrame()).toContain('▶  2. Git 分支 (合并→)');
             });
             expect(lastFrame()).toContain('(m)合并');
 
             stdin.write('m');
             await waitFor(() => {
                 expect(lastFrame()).toContain('▶  2. Git 分支');
-                expect(lastFrame()).not.toContain('(merged→)');
+                expect(lastFrame()).not.toContain('(合并→)');
             });
             expect(lastFrame()).not.toContain('(m)合并');
         } finally {

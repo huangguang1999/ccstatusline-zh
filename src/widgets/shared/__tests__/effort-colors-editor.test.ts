@@ -282,7 +282,7 @@ describe('EffortColorsEditor', () => {
             await editor.press(DOWN, DOWN, DOWN);
             const output = editor.takeColoredOutput();
             // The default orange has no 16-color equivalent; bright magenta stands in
-            expect(stripAnsi(output)).toMatch(/xhigh\s+Bright Magenta/);
+            expect(stripAnsi(output)).toMatch(/xhigh\s+亮品红色/);
             expect(output).toMatch(/示例: .*\x1b\[95mxhigh/);
             expect(output).not.toContain('\x1b[38;5;');
         } finally {
