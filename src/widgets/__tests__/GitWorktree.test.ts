@@ -31,6 +31,7 @@ const mockExecFileSync = execFileSync as unknown as {
 };
 
 function render(options: {
+    character?: string;
     cwd?: string;
     hideNoGit?: boolean;
     isPreview?: boolean;
@@ -49,6 +50,7 @@ function render(options: {
     const item: WidgetItem = {
         id: 'git-worktree',
         type: 'git-worktree',
+        character: options.character,
         rawValue: options.rawValue,
         metadata: Object.keys(metadata).length > 0 ? metadata : undefined
     };
@@ -128,6 +130,22 @@ describe('GitWorktreeWidget', () => {
         mockExecFileSync.mockReturnValue('false\n');
 
         expect(render()).toBe('𖠰 无 Git');
+    });
+
+    it.each([
+        ['B:', 'B: 无 Git'],
+        ['', '无 Git']
+    ])('should keep the custom symbol %j when there is no git', (character, expected) => {
+        mockExecFileSync.mockReturnValue('false\n');
+
+        expect(render({ character })).toBe(expected);
+    });
+
+    it('should keep the custom symbol when git finds no worktree', () => {
+        mockExecFileSync.mockReturnValueOnce('true\n');
+        mockExecFileSync.mockReturnValue('');
+
+        expect(render({ character: 'B:' })).toBe('B: 无 Git');
     });
 
     it('should render with no git', () => {
